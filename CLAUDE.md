@@ -21,6 +21,7 @@ A fonte da verdade visual é a pasta `_ds/` (o Soulstory Design System 2.0). Tod
 - **Nunca escreva senha, chave de API ou token secreto dentro do código.** Nunca coloque segredo em arquivo versionado.
 - **Não execute `git push`.** Quem sobe as mudanças para a nuvem é o Otávio, pelo GitHub Desktop. Seu trabalho para no arquivo salvo e no commit local, se solicitado. Não empurre para o remoto.
 - **Não apague nenhum arquivo sem confirmar com o Otávio antes.**
+- **Sem aviso de cookies.** Decisão do Otávio em 23/12/2026: "O pop-up nao deve aparecer nunca. E o rastreamento deve continuar aparecendo para TODOS". Para esta página, no mesmo dia: "Pode trocar a frase e tirar o aviso do nó. O advogado disse que estã tudo ok." Quem carrega a medição é o `medicao.js`.
 
 ---
 

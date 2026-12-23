@@ -49,11 +49,6 @@
     try { return window.getComputedStyle(elemento).display !== 'none'; } catch (e) { return false; }
   }
 
-  // O banner de cookies NAO entra aqui de proposito. Ja foi tentado esperar a
-  // decisao antes de abrir, e na pratica o cartao nunca aparecia: quase
-  // ninguem clica no banner. O pop-up abre por cima, o veu escurece o banner
-  // por um momento e a escolha continua intacta quando o cartao fecha. Nenhum
-  // rastreador dispara sem aceite de qualquer forma.
   function bloqueado() {
     if (aberto || jaMostrou()) return true;
     if (Date.now() - nascimento < TEMPO_MINIMO) return true;

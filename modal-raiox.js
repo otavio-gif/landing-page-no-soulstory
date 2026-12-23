@@ -11,18 +11,12 @@
 
   // ---------- Medicao (GTM / GA4) ----------
   // Sinalizacao para o GTM, nada mais. Nunca interfere no envio do lead ao
-  // Apps Script, que funciona com ou sem consentimento de cookies.
-  //
-  // So empurra com aceite: sem consentimento nada entra no dataLayer, entao o
-  // GTM nao encontra historico para contabilizar depois. Se o script de
-  // consentimento nem carregou, a resposta e a mesma, nao medir.
+  // Apps Script. Se o GTM nao carregou (medicao.js), o evento so fica na fila.
   //
   // Nunca viaja dado pessoal daqui. Nome, WhatsApp, e-mail, empresa e
   // faturamento ficam no envio ao Apps Script e nao entram no dataLayer.
   function avisarGtm(evento, extras) {
     try {
-      if (typeof window.soulstoryCookiesAceitos !== 'function') return;
-      if (!window.soulstoryCookiesAceitos()) return;
       window.dataLayer = window.dataLayer || [];
       var dados = { event: evento };
       if (extras) {
