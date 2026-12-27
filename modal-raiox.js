@@ -9,6 +9,46 @@
   // email de aviso. E uma URL de publicacao, nao um segredo.
   var URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbym9ibB2-BCfY4l_2apbnYJX9o0zWaqniHPO_lGTsSiozSGvGETAB-hX69zwJcI84yr/exec';
 
+  // ---------- Cadastro unico dos leads ----------
+  // Uma copia do mesmo envio vai para o cadastro unico da Soulstory, onde cada
+  // pessoa tem uma ficha so (repositorio soulstory-os, pasta cadastro/). E um
+  // endereco publico, nao um segredo: quem confere e limita e o proprio cadastro.
+  // A planilha continua sendo a casa do lead. Se a copia falhar, ninguem percebe.
+  var URL_CADASTRO = 'https://bctizikaluswxqnbckzk.supabase.co/functions/v1/cadastro/receber';
+  var filaCadastro = Promise.resolve();  // uma copia de cada vez, na ordem
+
+  // De onde veio a visita: a pagina, o site que mandou e as marcas da campanha.
+  // So sai daqui junto com um formulario que a pessoa preencheu.
+  function origemDaVisita() {
+    var origem = { entrada: location.pathname };
+    try {
+      var veio = new URL(document.referrer);
+      if (veio.host !== location.host) origem.referencia = veio.host;
+    } catch (e) {}
+    try {
+      var marcas = new URLSearchParams(location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (u) {
+        if (marcas.get(u)) origem[u] = marcas.get(u).slice(0, 200);
+      });
+    } catch (e) {}
+    return origem;
+  }
+
+  function copiarParaCadastro(payload) {
+    var corpo = JSON.stringify({
+      porta: 'raio-x-no', chave: payload.id, completa: payload.status === 'completo',
+      dados: payload, pagina: location.pathname, onde: 'pagina do no', origem: origemDaVisita()
+    });
+    filaCadastro = filaCadastro.then(function () {
+      return fetch(URL_CADASTRO, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: corpo,
+        keepalive: true
+      });
+    })['catch'](function () {});
+  }
+
   // ---------- Medicao (GTM / GA4) ----------
   // Sinalizacao para o GTM, nada mais. Nunca interfere no envio do lead ao
   // Apps Script. Se o GTM nao carregou (medicao.js), o evento so fica na fila.
@@ -659,7 +699,9 @@
   function enviarParcial() {
     // O retrato e tirado agora, no clique, e nao na hora em que a requisicao
     // sair, para o payload refletir exatamente este passo.
-    var corpo = JSON.stringify(montarPayload('parcial'));
+    var payload = montarPayload('parcial');
+    var corpo = JSON.stringify(payload);
+    copiarParaCadastro(payload);
     // A fila encadeia um envio depois do outro. Disparados em paralelo, dois
     // parciais podem chegar fora de ordem e o mais antigo sobrescrever o mais
     // novo na planilha. Nada disso esta no caminho da pessoa: ela ja avancou.
@@ -688,7 +730,9 @@
 
     // O retrato e tirado agora, no clique, para uma nova abertura do modal
     // durante a segunda tentativa nao mexer no que vai para a planilha.
-    enviarCompleto(JSON.stringify(montarPayload('completo')), 1);
+    var payload = montarPayload('completo');
+    enviarCompleto(JSON.stringify(payload), 1);
+    copiarParaCadastro(payload);
 
     // A conversao conta no clique, para quem fecha a aba durante a espera
     // tambem entrar na medicao. Os parciais ficam de fora: sao outra funcao.
