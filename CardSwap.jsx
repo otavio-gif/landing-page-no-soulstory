@@ -207,7 +207,7 @@ const CardSwap = ({
 
 // ---- Soulstory prova social · clientes reais (bio do Instagram + big number) ----
 const CLIENTS = [
-  { name: 'Igor Gonçalves', followers: '747 mil seguidores', img: 'images/client-3.png', num: 'R$ 48,3 milhões faturados.', copy: 'Cinco lançamentos de sete dígitos, dois de oito, movidos por uma só narrativa: os Inconformados.' },
+  { name: 'Iagor Gonçalves', followers: '747 mil seguidores', img: 'images/client-3.png', num: 'R$ 48,3 milhões faturados.', copy: 'Cinco lançamentos de sete dígitos, dois de oito, movidos por uma só narrativa: os Inconformados.' },
   { name: 'Camila Vieira', followers: '4,4 mi seguidores', img: 'images/client-2.png', num: 'Do zero a múltiplos 8 dígitos em 11 meses.', copy: 'Ela leu a própria copy e perguntou se não tinha sido ela quem escreveu.' },
   { name: 'Patrícia Domingos', followers: '40,9 mil seguidores', img: 'images/client-5.png', num: '198 mil euros em 9 meses, no tráfego orgânico.', copy: 'Tudo isso sem um euro em anúncio.' },
   { name: '49 educação', followers: '27,3 mil seguidores', img: 'images/client-4.png', num: 'R$ 1,3 milhão no primeiro ano de operação.', copy: 'Empresa no primeiro ano, seis pessoas no time, e o caixa já cruza os sete dígitos.' },
